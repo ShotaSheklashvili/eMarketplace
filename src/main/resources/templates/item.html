@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Item Details</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background-color: #f5f5f5; }
+        .header { background-color: #7E6CF5; padding: 15px 50px; color: white; }
+        .header h1 { margin: 0; font-size: 28px; }
+        .container { max-width: 700px; margin: 40px auto; background: white; padding: 30px; border-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .product-img { width: 100%; max-height: 400px; object-fit: contain; margin-bottom: 20px; }
+        .row { display: flex; justify-content: space-between; align-items: baseline; }
+        .title { font-size: 24px; color: #222; margin: 0; }
+        .price { font-size: 24px; color: #7E6CF5; font-weight: bold; }
+        .date { color: #aaa; font-size: 14px; margin-top: 5px; margin-bottom: 25px; }
+        .description { font-size: 16px; color: #444; line-height: 1.6; white-space: pre-line; }
+        .back-link { display: inline-block; margin-top: 30px; color: #7E6CF5; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>eMarketplace</h1>
+</div>
+
+<div class="container">
+    <img th:src="${item.photoUrl}" class="product-img" alt="Product Image">
+
+    <div class="row">
+        <h2 class="title" th:text="${item.name}"></h2>
+        <div class="price" th:text="${item.price} + '$'"></div>
+    </div>
+
+    <div class="date" th:text="${#temporals.format(item.submittionTime, 'yyyy-MM-dd  HH:mm')}"></div>
+
+    <div class="description" th:text="${item.description}"></div>
+
+    <a href="/market" class="back-link">&larr; Back to Marketplace</a>
+</div>
+
+</body>
+</html>
